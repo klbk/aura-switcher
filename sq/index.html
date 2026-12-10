@@ -105,7 +105,7 @@ kbd { font:inherit; font-size:13px; padding:1px 7px; border-radius:6px; border:1
 .langs span { display:inline-flex; align-items:center; gap:8px; font-size:14px; font-weight:600; padding:6px 12px; border-radius:9px; background:linear-gradient(180deg,#2b2f44,#1b1e2d); border:1px solid rgba(255,255,255,.12); }
 .langs .y { color:var(--yellow); } .langs .b { color:var(--blue); }
 /* the app's menu, drawn in the page language */
-.menu { flex:none; width:300px; padding:5px; border-radius:11px; font-size:13.5px; line-height:1; background:rgba(38,40,54,.92); border:1px solid rgba(255,255,255,.12);
+.menu { flex:none; width:372px; padding:5px; border-radius:11px; font-size:13.5px; line-height:1; background:rgba(38,40,54,.92); border:1px solid rgba(255,255,255,.12);
         box-shadow:0 20px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06); }
 .menu hr { border:0; border-top:1px solid rgba(255,255,255,.1); margin:5px 10px; }
 .mi { position:relative; padding:5px 22px 5px 24px; border-radius:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#e8e9f1; }
@@ -156,7 +156,7 @@ footer strong { color:var(--text); }
 .pnote { color:var(--muted); font-size:16px; max-width:420px; margin:0 auto 14px; }
 .purl { color:var(--muted); font-size:14px; margin-top:10px; user-select:all; }
 @media (max-width:820px) {
-  .c1,.c2,.c3,.c4,.c5,.c6 { grid-column:span 6; } .c3 { flex-direction:column; align-items:flex-start; } .menu { width:100%; max-width:300px; }
+  .c1,.c2,.c3,.c4,.c5,.c6 { grid-column:span 6; } .c3 { flex-direction:column; align-items:flex-start; } .menu { width:100%; max-width:372px; }
   .steps { grid-template-columns:1fr; } .navr .btn.light { display:none; } .brand { white-space:nowrap; } .screen { padding:32px 22px; }
 }
 @media (max-width:520px) { #langName, .navr .coffee span { display:none; } .langbtn { padding:7px 10px; } }
@@ -200,10 +200,10 @@ footer strong { color:var(--text); }
     <div class="card c2"><div class="vis"><span class="key">⇧ Shift</span><span class="key">⇧ Shift</span></div><h3 data-t="f2h">Shift i dyfishtë</h3><p data-t="f2p">Shtyp dy herë <kbd>Shift</kbd> — fjala e fundit ose teksti i përzgjedhur konvertohet në një paraqitje tjetër.</p></div>
     <div class="card c3"><div><h3 data-t="f3h">Gjuha për secilin aplikacion</h3><p data-t="f3p">Terminal — gjithmonë EN, Telegram — УК. Në aplikacionet e përjashtuara AURA heshtë.</p></div>
       <div class="menu" aria-hidden="true">
-        <div class="mi on" data-t="menabled">Aktivizuar</div><div class="mi on" data-t="mauto">Korrigjim automatik</div><div class="mi on" data-t="msound">Zëri</div><hr>
+        <div class="mi on" data-t="menabled">Aktivizuar</div><div class="mi on" data-t="mauto">Korrigjim automatik</div><div class="mi on" data-t="msound">Zëri</div><div class="mi sub" data-t="mhint">Dyfishi ⇧ — konverto fjalën/përzgjedhjen</div><hr>
         <div class="mi"><span data-t="mapp">Aplikacioni: </span>Telegram</div><div class="mi" data-t="mexclude">Mos vepro në këtë aplikacion</div><div class="mi sub sel" data-t="mappLang">Gjuha për këtë aplikacion</div><hr>
         <div class="mi sub" data-t="msettings">Cilësimet</div><hr>
-        <div class="mi" data-t="mupdate">Kontrollo për përditësime</div><div class="mi" data-t="mdonate">Mbështet AURA Switcher ☕</div><div class="mi" data-t="mquit">Mbyll</div>
+        <div class="mi" data-t="mupdate">Kontrollo për përditësime</div><div class="mi" data-t="mreport">Raporto një problem…</div><div class="mi" data-t="mdonate">Mbështet AURA Switcher ☕</div><div class="mi" data-t="mquit">Mbyll</div>
       </div></div>
     <div class="card c4"><h3 data-t="f4h">Private</h3><p data-t="f4p">Nuk dërgon asgjë në internet. Gjithçka punon në pajisjen tënde.</p></div>
     <div class="card c5"><h3 data-t="f6h">E lehtë</h3><p data-t="f6p">Nën 1 MB, nuk ngadalëson shtypjen dhe nuk e ngrin sistemin.</p></div>

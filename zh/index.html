@@ -105,7 +105,7 @@ kbd { font:inherit; font-size:13px; padding:1px 7px; border-radius:6px; border:1
 .langs span { display:inline-flex; align-items:center; gap:8px; font-size:14px; font-weight:600; padding:6px 12px; border-radius:9px; background:linear-gradient(180deg,#2b2f44,#1b1e2d); border:1px solid rgba(255,255,255,.12); }
 .langs .y { color:var(--yellow); } .langs .b { color:var(--blue); }
 /* the app's menu, drawn in the page language */
-.menu { flex:none; width:300px; padding:5px; border-radius:11px; font-size:13.5px; line-height:1; background:rgba(38,40,54,.92); border:1px solid rgba(255,255,255,.12);
+.menu { flex:none; width:372px; padding:5px; border-radius:11px; font-size:13.5px; line-height:1; background:rgba(38,40,54,.92); border:1px solid rgba(255,255,255,.12);
         box-shadow:0 20px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06); }
 .menu hr { border:0; border-top:1px solid rgba(255,255,255,.1); margin:5px 10px; }
 .mi { position:relative; padding:5px 22px 5px 24px; border-radius:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#e8e9f1; }
@@ -156,7 +156,7 @@ footer strong { color:var(--text); }
 .pnote { color:var(--muted); font-size:16px; max-width:420px; margin:0 auto 14px; }
 .purl { color:var(--muted); font-size:14px; margin-top:10px; user-select:all; }
 @media (max-width:820px) {
-  .c1,.c2,.c3,.c4,.c5,.c6 { grid-column:span 6; } .c3 { flex-direction:column; align-items:flex-start; } .menu { width:100%; max-width:300px; }
+  .c1,.c2,.c3,.c4,.c5,.c6 { grid-column:span 6; } .c3 { flex-direction:column; align-items:flex-start; } .menu { width:100%; max-width:372px; }
   .steps { grid-template-columns:1fr; } .navr .btn.light { display:none; } .brand { white-space:nowrap; } .screen { padding:32px 22px; }
 }
 @media (max-width:520px) { #langName, .navr .coffee span { display:none; } .langbtn { padding:7px 10px; } }
@@ -200,10 +200,10 @@ footer strong { color:var(--text); }
     <div class="card c2"><div class="vis"><span class="key">⇧ Shift</span><span class="key">⇧ Shift</span></div><h3 data-t="f2h">双击 Shift</h3><p data-t="f2p">连按两次 <kbd>Shift</kbd> — 即可将刚输入的词或选中的文本转换为另一种键盘布局。</p></div>
     <div class="card c3"><div><h3 data-t="f3h">每个APP专属语言</h3><p data-t="f3p">终端 — 始终保持英文，Telegram — 始终保持乌克兰文。在被排除的应用中，AURA 完全保持静默。</p></div>
       <div class="menu" aria-hidden="true">
-        <div class="mi on" data-t="menabled">已启用</div><div class="mi on" data-t="mauto">自动纠错</div><div class="mi on" data-t="msound">音效</div><hr>
+        <div class="mi on" data-t="menabled">已启用</div><div class="mi on" data-t="mauto">自动纠错</div><div class="mi on" data-t="msound">音效</div><div class="mi sub" data-t="mhint">双击 ⇧ — 转换单词/所选文字</div><hr>
         <div class="mi"><span data-t="mapp">应用： </span>Telegram</div><div class="mi" data-t="mexclude">不在该应用中启用</div><div class="mi sub sel" data-t="mappLang">此应用语言</div><hr>
         <div class="mi sub" data-t="msettings">设置</div><hr>
-        <div class="mi" data-t="mupdate">检查更新</div><div class="mi" data-t="mdonate">赞助 AURA Switcher ☕</div><div class="mi" data-t="mquit">退出</div>
+        <div class="mi" data-t="mupdate">检查更新</div><div class="mi" data-t="mreport">报告问题…</div><div class="mi" data-t="mdonate">赞助 AURA Switcher ☕</div><div class="mi" data-t="mquit">退出</div>
       </div></div>
     <div class="card c4"><h3 data-t="f4h">注重隐私</h3><p data-t="f4p">绝不上传任何数据。所有操作均在你的本地设备上进行。</p></div>
     <div class="card c5"><h3 data-t="f6h">轻量无负担</h3><p data-t="f6p">体积不到 1 MB，绝不拖慢打字速度，更不会导致系统卡顿。</p></div>
