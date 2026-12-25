@@ -176,6 +176,8 @@ footer strong { color:var(--text); }
   .steps { grid-template-columns:1fr; } .navr .btn.light { display:none; } .brand { white-space:nowrap; }
 }
 @media (max-width:520px) { #langName, .navr .coffee span { display:none; } .langbtn { padding:7px 10px; } }
+@media (max-width:420px) { .brand { gap:8px; font-size:15px; } .navr { gap:6px; } .navr .btn.sm { padding-left:11px; padding-right:11px; } }
+@media (max-width:380px) { .navr .coffee { display:none; } }
 @media (max-width:360px) { .brand { gap:8px; font-size:15px; } .brand img { width:24px; height:24px; } .navr { gap:6px; } }
 @media (prefers-reduced-motion:reduce) { .aurora i { animation:none; } }
 .cmp { overflow-x:auto; border:1px solid var(--line); border-radius:18px; background:var(--card); }
@@ -198,6 +200,7 @@ footer strong { color:var(--text); }
   <div class="brand"><img src="../icon.svg" alt="">AURA Switcher</div>
   <div class="navr">
     <div class="langsel" id="langSel"><button class="langbtn" aria-haspopup="dialog"><img class="flag" id="langFlag" alt="" width="20" height="20" src="../flags/hi.svg"><span id="langName">हिन्दी</span></button></div>
+    <a class="altlink btn ghost sm" data-alt="blog" hidden=""></a>
     <a class="btn coffee sm" href="https://donatello.to/aura-switcher" target="_blank" rel="noopener">☕ <span data-t="donate">सहयोग करें</span></a>
     <a class="btn light sm" href="https://github.com/klbk/aura-switcher/releases/latest/download/AURA-Switcher-mac.zip" data-t="dlMac">Mac के लिए डाउनलोड करें</a>
   </div>
@@ -267,14 +270,14 @@ footer strong { color:var(--text); }
     <tbody>
         <tr><th>macOS</th><td><bdi dir="ltr">13+</bdi></td><td><span class="yes">✓</span></td><td><bdi dir="ltr">12+</bdi></td><td><span class="no">✕</span></td><td><bdi dir="ltr">10.15+</bdi></td><td><bdi dir="ltr">14+</bdi></td><td><span class="no">—</span></td></tr>
         <tr><th>Windows</th><td><bdi dir="ltr">10, 11</bdi><br>Microsoft Store</td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><bdi dir="ltr">7+</bdi></td><td><span class="no">✕</span></td><td><span class="no">✕</span></td><td><span class="yes">✓</span></td></tr>
-        <tr><th><span data-t="cmpAuto">स्वतः सुधार</span></th><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span data-t="cmpBeta">बीटा</span></td><td><span class="no">—</span></td></tr>
+        <tr><th><span data-t="cmpAuto">स्वतः सुधार</span></th><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span data-t="cmpBeta">बीटा</span></td><td><span class="yes">✓</span></td></tr>
         <tr><th><span data-t="cmpFix">कुंजी से शब्द या चयन ठीक करना</span></th><td>⇧⇧</td><td>Shift+Break</td><td>⇧⇧</td><td><span class="yes">✓</span></td><td><span class="no">—</span></td><td>⇧⇧</td><td>Pause / Scroll</td></tr>
         <tr><th><span data-t="cmpUk">यूक्रेनी का स्वतः सुधार</span></th><td><span class="yes">✓</span></td><td><span class="no">—</span></td><td><span class="no">✕</span></td><td><span class="yes">✓</span></td><td><span class="no">—</span></td><td><span data-t="cmpBeta">बीटा</span></td><td><span class="no">—</span></td></tr>
         <tr><th><span data-t="cmpLangs">भाषाएँ</span></th><td>49</td><td><bdi dir="ltr">EN, RU</bdi></td><td><bdi dir="ltr">EN, RU</bdi></td><td>21</td><td><span class="no">—</span></td><td><span data-t="cmpPairs">EN + 5 (ऑटो)</span></td><td><span class="no">—</span></td></tr>
         <tr><th><span data-t="cmpApps">ऐप के नियम और अपवाद</span></th><td><span class="yes">✓</span></td><td><span class="no">—</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="no">—</span></td></tr>
         <tr><th><span data-t="cmpData">नेटवर्क और डेटा</span></th><td><span data-t="cmpUpd">नेटवर्क केवल आपके कहने पर अपडेट के लिए</span></td><td><span data-t="cmpStats">उपयोग के आँकड़े भेजता है</span></td><td><span data-t="cmpNoPd">कोई निजी डेटा नहीं</span></td><td><span class="no">—</span></td><td><span data-t="cmpDiag">निदान डेटा लेता है</span></td><td><span data-t="cmpLic">लाइसेंस और अपडेट के लिए नेटवर्क</span></td><td><span class="no">—</span></td></tr>
         <tr><th><span data-t="cmpOpen">ओपन सोर्स</span></th><td>GPL-3.0</td><td><span class="no">✕</span></td><td><span class="no">✕</span></td><td><span class="no">—</span></td><td><span class="no">✕</span></td><td><span class="no">—</span></td><td>GPL-2.0+</td></tr>
-        <tr><th><span data-t="cmpPrice">कीमत</span></th><td><span data-t="cmpFree">मुफ़्त</span></td><td><span data-t="cmpPersonal">निजी उपयोग के लिए मुफ़्त</span></td><td>$4.99 / <span data-t="cmpYear">वर्ष</span></td><td><span data-t="cmpPaid">सशुल्क लाइसेंस</span></td><td>$7.99+ / <span data-t="cmpYear">वर्ष</span></td><td>$14.99 <span data-t="cmpOnce">एक बार</span></td><td><span data-t="cmpFree">मुफ़्त</span></td></tr>
+        <tr><th><span data-t="cmpPrice">कीमत</span></th><td><span data-t="cmpFree">मुफ़्त</span></td><td><span data-t="cmpPersonal">निजी उपयोग के लिए मुफ़्त</span></td><td>$4.99 / <span data-t="cmpYear">वर्ष</span><br><bdi dir="ltr">Windows Classic:</bdi> <span data-t="cmpFree">मुफ़्त</span></td><td><span data-t="cmpPaid">सशुल्क लाइसेंस</span></td><td>$7.99+ / <span data-t="cmpYear">वर्ष</span></td><td>$14.99 <span data-t="cmpOnce">एक बार</span></td><td><span data-t="cmpFree">मुफ़्त</span></td></tr>
     </tbody>
   </table></div>
   <p class="cmpnote" data-t="cmpNote">आधिकारिक पृष्ठों के अनुसार, दिसंबर 2026। “—”: वहाँ नहीं बताया गया। नाम उनके स्वामियों के ट्रेडमार्क हैं।</p>
