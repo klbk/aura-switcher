@@ -84,6 +84,27 @@ h1 .hl { background:linear-gradient(90deg,var(--blue),var(--yellow)); -webkit-ba
 #demoStatus { color:var(--muted); font-size:14px; margin-top:10px; min-height:22px; }
 
 section { padding:76px 0 0; }
+/* «try it» field (demo.js) */
+.try { max-width:760px; margin:0 auto; }
+.try .h2 { margin-bottom:12px; }
+.tryhint { color:var(--muted); text-align:center; margin-bottom:24px; }
+.try .window { margin:0; }
+#tryBox { display:block; width:100%; min-height:132px; resize:none; border:0; outline:0; background:transparent; color:var(--text); font:inherit; font-size:26px; font-weight:600; line-height:1.4; padding:20px 24px 8px 30px; text-align:left; }
+#tryBox::placeholder { color:#6b7192; }
+.trybar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:0 16px 16px; }
+.trybar button { font:inherit; font-size:14px; font-weight:600; color:var(--text); background:linear-gradient(180deg,#2b2f44,#1b1e2d); border:1px solid rgba(255,255,255,.12); border-radius:10px; padding:8px 14px; cursor:pointer; }
+.trybar .ss { margin-inline-start:auto; color:var(--yellow); }
+.try .window { border-color:rgba(59,140,255,.55); box-shadow:0 0 40px rgba(59,140,255,.18); }
+.try .window:focus-within { border-color:var(--blue); }
+.field { position:relative; cursor:text; }
+.field i { display:none; position:absolute; left:23px; top:25px; width:3px; height:28px; background:var(--blue); animation:blink 1s steps(1) infinite; pointer-events:none; }
+#tryBox:placeholder-shown:not(:focus) + i { display:block; }
+/* the self-playing example over the empty field, until it is touched */
+#tryShow { display:none; position:absolute; left:30px; top:20px; font-size:26px; font-weight:600; line-height:1.4; white-space:pre; pointer-events:none; }
+#tryShow::after { content:""; display:inline-block; width:3px; height:28px; vertical-align:-5px; margin-inline-start:2px; background:var(--blue); animation:blink 1s steps(1) infinite; }
+.showing #tryShow { display:block; } .showing #tryBox::placeholder { color:transparent; } .showing .field i { display:none !important; }
+#tryStatus { min-height:20px; font-size:13px; color:var(--muted); }
+.trynote { color:var(--muted); font-size:13px; text-align:center; margin-top:12px; }
 .h2 { font-size:clamp(30px,4vw,46px); letter-spacing:-.03em; line-height:1.1; font-weight:750; text-align:center; max-width:700px; margin:0 auto 32px; }
 
 /* bento */
@@ -172,7 +193,8 @@ footer strong { color:var(--text); }
 .cmp th, .cmp td { line-height:1.35; }
 .cmp thead a[href] { text-decoration:underline dotted; text-underline-offset:4px; }
 .cmp .yes { color:var(--yellow); font-weight:700; } .cmp .no { opacity:.45; }
-@media (max-width:600px) { .cmp table { min-width:660px; font-size:12px; } .cmp th, .cmp td { padding:10px 6px; } .cmp tbody th { width:104px; max-width:104px; hyphens:auto; padding-inline-start:10px; } .cmp tr > :nth-child(2) { width:100px; max-width:100px; } }
+@media (max-width:600px) { #tryBox, #tryShow { font-size:20px; } .field i { height:22px; top:24px; } #tryShow::after { height:22px; vertical-align:-4px; }
+  .cmp table { min-width:660px; font-size:12px; } .cmp th, .cmp td { padding:10px 6px; } .cmp tbody th { width:104px; max-width:104px; hyphens:auto; padding-inline-start:10px; } .cmp tr > :nth-child(2) { width:100px; max-width:100px; } }
 .cmpnote { color:var(--muted); font-size:13px; text-align:center; margin:12px 0 0; }
 </style>
 <link rel="canonical" href="https://klbk.github.io/aura-switcher/tt/"><link rel="alternate" hreflang="uk" href="https://klbk.github.io/aura-switcher/uk/"><link rel="alternate" hreflang="en" href="https://klbk.github.io/aura-switcher/en/"><link rel="alternate" hreflang="pl" href="https://klbk.github.io/aura-switcher/pl/"><link rel="alternate" hreflang="de" href="https://klbk.github.io/aura-switcher/de/"><link rel="alternate" hreflang="es" href="https://klbk.github.io/aura-switcher/es/"><link rel="alternate" hreflang="fr" href="https://klbk.github.io/aura-switcher/fr/"><link rel="alternate" hreflang="it" href="https://klbk.github.io/aura-switcher/it/"><link rel="alternate" hreflang="pt" href="https://klbk.github.io/aura-switcher/pt/"><link rel="alternate" hreflang="tr" href="https://klbk.github.io/aura-switcher/tr/"><link rel="alternate" hreflang="nl" href="https://klbk.github.io/aura-switcher/nl/"><link rel="alternate" hreflang="cs" href="https://klbk.github.io/aura-switcher/cs/"><link rel="alternate" hreflang="sv" href="https://klbk.github.io/aura-switcher/sv/"><link rel="alternate" hreflang="fi" href="https://klbk.github.io/aura-switcher/fi/"><link rel="alternate" hreflang="ro" href="https://klbk.github.io/aura-switcher/ro/"><link rel="alternate" hreflang="hu" href="https://klbk.github.io/aura-switcher/hu/"><link rel="alternate" hreflang="el" href="https://klbk.github.io/aura-switcher/el/"><link rel="alternate" hreflang="bg" href="https://klbk.github.io/aura-switcher/bg/"><link rel="alternate" hreflang="he" href="https://klbk.github.io/aura-switcher/he/"><link rel="alternate" hreflang="ar" href="https://klbk.github.io/aura-switcher/ar/"><link rel="alternate" hreflang="hi" href="https://klbk.github.io/aura-switcher/hi/"><link rel="alternate" hreflang="ko" href="https://klbk.github.io/aura-switcher/ko/"><link rel="alternate" hreflang="zh" href="https://klbk.github.io/aura-switcher/zh/"><link rel="alternate" hreflang="be" href="https://klbk.github.io/aura-switcher/be/"><link rel="alternate" hreflang="kk" href="https://klbk.github.io/aura-switcher/kk/"><link rel="alternate" hreflang="ky" href="https://klbk.github.io/aura-switcher/ky/"><link rel="alternate" hreflang="ka" href="https://klbk.github.io/aura-switcher/ka/"><link rel="alternate" hreflang="hy" href="https://klbk.github.io/aura-switcher/hy/"><link rel="alternate" hreflang="az" href="https://klbk.github.io/aura-switcher/az/"><link rel="alternate" hreflang="sr" href="https://klbk.github.io/aura-switcher/sr/"><link rel="alternate" hreflang="mk" href="https://klbk.github.io/aura-switcher/mk/"><link rel="alternate" hreflang="sk" href="https://klbk.github.io/aura-switcher/sk/"><link rel="alternate" hreflang="hr" href="https://klbk.github.io/aura-switcher/hr/"><link rel="alternate" hreflang="sl" href="https://klbk.github.io/aura-switcher/sl/"><link rel="alternate" hreflang="lt" href="https://klbk.github.io/aura-switcher/lt/"><link rel="alternate" hreflang="lv" href="https://klbk.github.io/aura-switcher/lv/"><link rel="alternate" hreflang="et" href="https://klbk.github.io/aura-switcher/et/"><link rel="alternate" hreflang="da" href="https://klbk.github.io/aura-switcher/da/"><link rel="alternate" hreflang="nb" href="https://klbk.github.io/aura-switcher/nb/"><link rel="alternate" hreflang="is" href="https://klbk.github.io/aura-switcher/is/"><link rel="alternate" hreflang="sq" href="https://klbk.github.io/aura-switcher/sq/"><link rel="alternate" hreflang="fa" href="https://klbk.github.io/aura-switcher/fa/"><link rel="alternate" hreflang="vi" href="https://klbk.github.io/aura-switcher/vi/"><link rel="alternate" hreflang="tg" href="https://klbk.github.io/aura-switcher/tg/"><link rel="alternate" hreflang="mn" href="https://klbk.github.io/aura-switcher/mn/"><link rel="alternate" hreflang="tt" href="https://klbk.github.io/aura-switcher/tt/"><link rel="alternate" hreflang="uz" href="https://klbk.github.io/aura-switcher/uz/"><link rel="alternate" hreflang="ga" href="https://klbk.github.io/aura-switcher/ga/"><link rel="alternate" hreflang="mt" href="https://klbk.github.io/aura-switcher/mt/"><link rel="alternate" hreflang="cy" href="https://klbk.github.io/aura-switcher/cy/"><link rel="alternate" hreflang="x-default" href="https://klbk.github.io/aura-switcher/"><meta property="og:type" content="website"><meta property="og:url" content="https://klbk.github.io/aura-switcher/tt/"><meta property="og:image" content="https://klbk.github.io/aura-switcher/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:title" content="AURA Switcher — Mac һәм Windows өчен Punto Switcher'ның бушлай алмашы"><meta property="og:description" content="Клавиатура рәвешен автоматик алыштыру: дөрес булмаган рәвештә язылган сүзләр бушлыктан соң төзәтелә. Punto Switcher һәм Caramba Switcher'ның бушлай, ачык чыганаклы алмашы, macOS һәм Windows өчен."><script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "AURA Switcher", "url": "https://klbk.github.io/aura-switcher/tt/", "description": "Клавиатура рәвешен автоматик алыштыру: дөрес булмаган рәвештә язылган сүзләр бушлыктан соң төзәтелә. Punto Switcher һәм Caramba Switcher'ның бушлай, ачык чыганаклы алмашы, macOS һәм Windows өчен.", "inLanguage": "tt", "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS 13+, Windows 10/11", "softwareVersion": "0.14", "image": "https://klbk.github.io/aura-switcher/og.jpg", "downloadUrl": "https://github.com/klbk/aura-switcher/releases/latest", "license": "https://www.gnu.org/licenses/gpl-3.0.html", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script data-goatcounter="https://aura-switcher.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head>
@@ -204,6 +226,17 @@ footer strong { color:var(--text); }
     </div>
   </div>
 </header>
+
+<section id="try"><div class="wrap try">
+  <h2 class="h2" data-demo="0">Монда сынап карагыз</h2>
+  <p class="tryhint" data-demo="1"><b>ghbdsn</b> җыеп, буш урынга басыгыз. Сүзне кире кайтару өчен <kbd>Shift</kbd> төймәсенә ике тапкыр басыгыз.</p>
+  <div class="window">
+    <div class="menubar"><span id="tryStatus" aria-live="polite"></span><span class="chip" id="tryChip">EN</span></div>
+    <div class="field"><textarea id="tryBox" dir="ltr" rows="3" placeholder="Монда үзегез языгыз: ghbdsn ␣" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Монда үзегез языгыз"></textarea><i></i><span id="tryShow" aria-hidden="true"></span></div>
+    <div class="trybar" dir="ltr"><button type="button" data-ex="ghbdsn cdsn">ghbdsn cdsn</button><button type="button" data-ex="руддщ цщкдв">руддщ цщкдв</button><button type="button" class="ss" id="tryShift">⇧ ⇧</button></div>
+  </div>
+  <p class="trynote" data-demo="2">Браузерыгызда эшли: җыелган текст беркая да җибәрелми. Бу гадиләштерелгән демо (украин һәм инглиз), кушымта үзе күбрәк булдыра.</p>
+</div></section>
 
 <section><div class="wrap">
   <h2 class="h2" data-t="fTitle">Кирәкле барысы да. Артык берни дә юк</h2>
@@ -283,6 +316,7 @@ footer strong { color:var(--text); }
 <script src="../i18n-more.js"></script>
 <script src="../seo.js"></script>
 <script src="../shared.js"></script>
+<script src="../demo.js"></script>
 
 
 </body></html>
